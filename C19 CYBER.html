@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Pengumuman Seleksi Cyber Creative 19</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+  body {
+    margin: 0; 
+    font-family: 'Poppins', sans-serif;
+    color: #dbeafe;
+    display: flex; 
+    flex-direction: column; 
+    align-items: center;
+    min-height: 100vh; 
+    padding: 40px 10px; 
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Background gradasi neon */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(270deg, #0a192f, #1e3a8a, #0a192f);
+    background-size: 600% 600%;
+    animation: gradientBG 20s ease infinite;
+    z-index: -2;
+  }
+  @keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+
+  /* Particle layer */
+  #particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* Loading Screen */
+  #loading-screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #0a192f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 9999;
+    transition: opacity 1s ease;
+  }
+  #loading-screen img {
+    width: 160px;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.9; }
+  }
+
+  /* Judul */
+  h1 {
+    font-weight: 600; 
+    font-size: 2rem; 
+    text-align: center;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #93c5fd, #ffffff, #93c5fd);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite;
+    text-shadow: 0 0 8px #3b82f6, 0 0 20px #60a5fa;
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .description { text-align: center; margin-bottom: 20px; }
+
+  /* Form neon */
+  .form-container {
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid #3b82f6;
+    border-radius: 16px;
+    padding: 25px;
+    width: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: neonPulse 3s ease-in-out infinite alternate;
+    box-shadow: 
+      0 0 10px #3b82f6,
+      0 0 20px #60a5fa,
+      inset 0 0 10px #93c5fd;
+  }
+  @keyframes neonPulse {
+    0% {
+      box-shadow: 0 0 10px #3b82f6, 0 0 20px #60a5fa, inset 0 0 10px #93c5fd;
+    }
+    100% {
+      box-shadow: 0 0 20px #60a5fa, 0 0 40px #3b82f6, inset 0 0 20px #bfdbfe;
+    }
+  }
+
+  select, input {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    background: #bfdbfe;
+    color: #1e40af;
+  }
+  button {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: #2563eb;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #1d4ed8;
+    box-shadow: 0 0 15px #60a5fa, 0 0 30px #3b82f6;
+  }
+
+  #result {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    font-weight: 500;
+    display: none;
+  }
+  .lolos {
+    background: rgba(37, 99, 235, 0.2);
+    border-left: 6px solid #3b82f6;
+  }
+  .tidak-lolos {
+    background: rgba(185, 28, 28, 0.2);
+    border-left: 6px solid #f87171;
+    color: #fee2e2;
+  }
+  .nama-shimmer {
+    font-size: 1.3rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #60a5fa, #ffffff, #60a5fa);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loading-screen">
+  <img src="logo cyber.png" alt="Logo Cyber Creative" />
+  <p style="color:#dbeafe; font-weight:600; margin-top:15px;">Sedang memuat...</p>
+</div>
+
+<!-- Particle Background -->
+<canvas id="particles"></canvas>
+
+<h1>📢 Pengumuman Seleksi Cyber Creative 19</h1>
+<p class="description">Pilih kelas, nama, dan masukkan kode unik untuk melihat hasil seleksi.<br>
+Pastikan kode sesuai dengan kelas yang dipilih.</p>
+
+<div class="form-container">
+  <select id="kelas" onchange="updateNamaOptions()">
+    <option value="">-- Pilih Kelas --</option>
+    <option value="AXIOO">AXIOO</option>
+    <option value="TKJ 1">TKJ 1</option>
+    <option value="TKJ 2">TKJ 2</option>
+  </select>
+  <select id="nama" disabled>
+    <option value="">-- Pilih Nama --</option>
+  </select>
+  <input type="text" id="kode" placeholder="Masukkan kode unik..." autocomplete="off" />
+  <button onclick="cekHasil()">Cek Hasil</button>
+  <div id="error" style="color:#f87171;font-weight:600;"></div>
+</div>
+
+<div id="result"></div>
+
+<script>
+const data = [
+  { kode: "AX-1000", nama: "Ardhani Ilhamsyah", kelas: "AXIOO", status: "LOLOS" },
+  { kode: "AX-1001", nama: "Aqila Ufairoh A.B", kelas: "AXIOO", status: "LOLOS" },
+  { kode: "AX-1002", nama: "Faith Rizky Arkana", kelas: "AXIOO", status: "LOLOS" },
+  { kode: "AX-1003", nama: "Gibran Danisyah Dalimunthe", kelas: "AXIOO", status: "LOLOS" },
+  { kode: "AX-1004", nama: "Jihana Hafshoh", kelas: "AXIOO", status: "LOLOS" },
+  { kode: "AX-1005", nama: "Khoirunnisa", kelas: "AXIOO", status: "LOLOS" },
+  { kode: "AX-1006", nama: "Kevin Inzah Mahendra", kelas: "AXIOO", status: "LOLOS" },
+  { kode: "AX-1007", nama: "M Rasya Wijaya", kelas: "AXIOO", status: "LOLOS" },
+  { kode: "AX-1008", nama: "Pasha Aldi Ramadhan", kelas: "AXIOO", status: "LOLOS" },
+  { kode: "AX-1009", nama: "Paris Bastian", kelas: "AXIOO", status: "LOLOS" },
+  { kode: "AX-1010", nama: "Prasetyo Wichaksono", kelas: "AXIOO", status: "LOLOS" },
+  { kode: "AX-1011", nama: "Rafa Aditya", kelas: "AXIOO", status: "LOLOS" },
+
+  { kode: "TK1-1012", nama: "Alivia Febriyani", kelas: "TKJ 1", status: "LOLOS" },
+  { kode: "TK1-1013", nama: "Bagas Tri Nugroho", kelas: "TKJ 1", status: "LOLOS" },
+  { kode: "TK1-1014", nama: "Dannu Subakti", kelas: "TKJ 1", status: "LOLOS" },
+  { kode: "TK1-1015", nama: "Kharin Anaya Jelita", kelas: "TKJ 1", status: "TIDAK LOLOS" },
+  { kode: "TK1-1016", nama: "Muhammad Ibnu Abdilah", kelas: "TKJ 1", status: "LOLOS" },
+  { kode: "TK1-1017", nama: "Muhammad Rifqi Ramdhani", kelas: "TKJ 1", status: "LOLOS" },
+  { kode: "TK1-1018", nama: "Rizqi Nurohim", kelas: "TKJ 1", status: "TIDAK LOLOS" },
+  { kode: "TK1-1019", nama: "Shifa Khairunisa", kelas: "TKJ 1", status: "LOLOS" },
+  { kode: "TK1-1020", nama: "Putri Wulandari", kelas: "TKJ 1", status: "TIDAK LOLOS" },
+
+  { kode: "TK2-1021", nama: "Aira Mujia Apriyani", kelas: "TKJ 2", status: "LOLOS" },
+  { kode: "TK2-1022", nama: "Anisa Ramadani", kelas: "TKJ 2", status: "LOLOS" },
+  { kode: "TK2-1023", nama: "Khalilah Nesayu Putri", kelas: "TKJ 2", status: "TIDAK LOLOS" },
+  { kode: "TK2-1024", nama: "Khairul Insan", kelas: "TKJ 2", status: "TIDAK LOLOS" },
+  { kode: "TK2-1025", nama: "Nur Khofifah", kelas: "TKJ 2", status: "TIDAK LOLOS" },
+  { kode: "TK2-1026", nama: "Putri Rafaefa Asila", kelas: "TKJ 2", status: "LOLOS" },
+  { kode: "TK2-1027", nama: "Rimarsha Aulia Az-Zahra", kelas: "TKJ 2", status: "TIDAK LOLOS" },
+  { kode: "TK2-1028", nama: "M Rafa Wirasaputra", kelas: "TKJ 2", status: "TIDAK LOLOS" },
+  { kode: "TK2-1029", nama: "Zaskia Aulia", kelas: "TKJ 2", status: "TIDAK LOLOS" }
+];
+
+const prefix = {
+  "AXIOO": "AX-",
+  "TKJ 1": "TK1-",
+  "TKJ 2": "TK2-"
+};
+
+function updateNamaOptions() {
+  const kelasSelect = document.getElementById('kelas');
+  const namaSelect = document.getElementById('nama');
+  const selectedKelas = kelasSelect.value;
+
+  namaSelect.innerHTML = '<option value="">-- Pilih Nama --</option>';
+
+  if (!selectedKelas) {
+    namaSelect.disabled = true;
+    return;
+  }
+
+  const filtered = data.filter(d => d.kelas === selectedKelas);
+
+  filtered.forEach(d => {
+    const option = document.createElement('option');
+    option.value = d.nama;
+    option.textContent = d.nama;
+    namaSelect.appendChild(option);
+  });
+
+  namaSelect.disabled = false;
+}
+
+
+function cekHasil() {
+  const kelas = document.getElementById("kelas").value;
+  const nama = document.getElementById("nama").value;
+  const kode = document.getElementById("kode").value.trim().toUpperCase();
+  const errorEl = document.getElementById("error");
+  const resultEl = document.getElementById("result");
+
+  errorEl.textContent = "";
+  resultEl.style.display = "none";
+
+  if (!kelas || !nama || !kode) {
+    errorEl.textContent = "⚠️ Harap pilih kelas, nama, dan masukkan kode unik.";
+    return;
+  }
+
+  if (!kode.startsWith(prefix[kelas])) {
+    errorEl.textContent = "⚠️ Kode tidak sesuai dengan kelas yang dipilih.";
+    return;
+  }
+
+  const siswa = data.find(s => s.kelas === kelas && s.nama === nama && s.kode === kode);
+
+  if (!siswa) {
+    errorEl.textContent = "⚠️ Data tidak ditemukan.";
+    return;
+  }
+
+  // munculin loading dulu sebelum hasil
+  resultEl.className = "";
+  resultEl.style.display = "block";
+  resultEl.innerHTML = `<p style="text-align:center; font-weight:600;">⏳ Sedang mengecek hasil...</p>`;
+
+  setTimeout(() => {
+    if (siswa.status === "LOLOS") {
+      resultEl.className = "lolos";
+      resultEl.innerHTML = `<div class="nama-shimmer">${siswa.nama}</div>
+        <p>🎉 SELAMAT! Kamu lolos tahap seleksi Cyber Creative 19💙 Selamat datang di The Community Of Cyber Creative Gen 19💙 Kamu telah menjadi salah satu bagian dari kami! Semoga kamu nyaman di Organisasi Cyber Creative ^^</p>
+        <p>🙏 Di harapkan tidak keluar di grup WhatsApp " PRA CYBER CREATIVE 19 "</p>`;
+    } else {
+      resultEl.className = "tidak-lolos";
+      resultEl.innerHTML = `<div class="nama-shimmer">${siswa.nama}</div>
+        <p>❌ MAAF, Kamu tidak lolos seleksi Cyber Creative 19❗️ Kami sangat menghargai semangat dan usaha yang sudah kamu tunjukkan. Jangan berkecil hati, perjalanan kamu tidak berhenti di sini.</p>
+        <p>Tetap dukung dan hormati keluarga besar Cyber Creative, karena suatu saat nanti kesempatan lain mungkin akan datang untukmu 💪</p>
+        <p>Kami sangat amat mohon maaf jika berkenan keluar grup di persilahkan, Terima Kasih.</p>`;
+    }
+  }, 2000); // delay 2 detik biar berasa loading
+}
+
+
+/* Loading screen fade out */
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    const loading = document.getElementById("loading-screen");
+    loading.style.opacity = "0";
+    setTimeout(() => {
+      loading.style.display = "none";
+    }, 1000);
+  }, 2500);
+});
+
+/* Particle background effect */
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const particles = [];
+for (let i = 0; i < 60; i++) {
+  particles.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    radius: Math.random() * 2 + 1,
+    dx: (Math.random() - 0.5) * 0.5,
+    dy: (Math.random() - 0.5) * 0.5
+  });
+}
+
+function drawParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "rgba(147, 197, 253, 0.8)";
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+    ctx.fill();
+    p.x += p.dx;
+    p.y += p.dy;
+    if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
